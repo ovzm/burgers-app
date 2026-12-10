@@ -1,6 +1,11 @@
 import styled from 'styled-components'
 import { Link } from 'react-router-dom'
 
+export const Wrapper = styled.div`
+  background-color: ${({ theme, $variant }) =>
+    $variant === 'dark' ? theme.colors.black : theme.colors.white};
+`
+
 export const Container = styled.header`
   display: flex;
   align-items: center;
