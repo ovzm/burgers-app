@@ -1,4 +1,5 @@
 import ProductCard from '../../../../components/ProductCard'
+import Categories from '../Categories'
 import { products } from '../../../../data/products'
 import { Container, Header, Title, Subtitle, Grid, FullMenuLink } from './style'
 
@@ -15,6 +16,8 @@ export default function Menu() {
           uma experiência única e memorável.
         </Subtitle>
       </Header>
+
+      <Categories />
 
       <Grid>
         {featured.map((product) => (
