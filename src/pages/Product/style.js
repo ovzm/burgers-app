@@ -57,12 +57,17 @@ export const Price = styled.strong`
 `
 
 export const AddButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 200px;
   padding: 14px 24px;
   border-radius: 20px;
-  background-color: ${({ theme }) => theme.colors.primary};
+  background-color: ${({ theme, $added }) => ($added ? '#3a9d4f' : theme.colors.primary)};
   color: ${({ theme }) => theme.colors.white};
   font-size: 16px;
-  transition: filter 0.2s;
+  transition: filter 0.2s, background-color 0.2s;
 
   &:hover {
     filter: brightness(1.1);
