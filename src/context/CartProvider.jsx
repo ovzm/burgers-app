@@ -1,10 +1,29 @@
-import { useReducer } from 'react'
+import { useEffect, useReducer } from 'react'
 import { getProductById } from '../data/products'
 import { CartContext } from './cartContext'
 import { cartReducer, initialCart } from './cartReducer'
 
+const STORAGE_KEY = 'burgers:cart'
+
+function loadCart() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    return saved ? JSON.parse(saved) : initialCart
+  } catch {
+    return initialCart
+  }
+}
+
 export function CartProvider({ children }) {
-  const [cart, dispatch] = useReducer(cartReducer, initialCart)
+  const [cart, dispatch] = useReducer(cartReducer, initialCart, loadCart)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart))
+    } catch {
+      // storage pode estar indisponível (modo privado), o carrinho segue em memória
+    }
+  }, [cart])
 
   const items = cart
     .map((item) => ({ ...item, product: getProductById(item.id) }))
