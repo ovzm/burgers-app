@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { FiShoppingCart } from 'react-icons/fi'
+import { useCart } from '../../hooks/useCart'
 import logo from '../../assets/logo/logo.png'
-import { Wrapper, Container, Logo, Menu, CartButton } from './style'
+import { Wrapper, Container, Logo, Menu, CartButton, Badge } from './style'
 
 const links = [
   { label: 'Home', to: '/' },
@@ -11,6 +12,8 @@ const links = [
 ]
 
 export default function Navbar({ variant = 'light' }) {
+  const { totalItems } = useCart()
+
   return (
     <Wrapper $variant={variant}>
       <Container $variant={variant}>
@@ -28,6 +31,7 @@ export default function Navbar({ variant = 'light' }) {
 
         <CartButton to="/carrinho" aria-label="Carrinho">
           <FiShoppingCart />
+          {totalItems > 0 && <Badge>{totalItems}</Badge>}
         </CartButton>
       </Container>
     </Wrapper>

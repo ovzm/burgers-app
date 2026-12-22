@@ -1,5 +1,8 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { FiCheck } from 'react-icons/fi'
 import { getProductById } from '../../data/products'
+import { useCart } from '../../hooks/useCart'
 import { formatPrice } from '../../utils/formatPrice'
 import {
   Container,
@@ -17,6 +20,20 @@ import {
 export default function Product() {
   const { id } = useParams()
   const product = getProductById(id)
+  const { addItem } = useCart()
+  const [added, setAdded] = useState(false)
+
+  useEffect(() => {
+    if (!added) return
+
+    const timer = setTimeout(() => setAdded(false), 2000)
+    return () => clearTimeout(timer)
+  }, [added])
+
+  function handleAdd() {
+    addItem(product.id)
+    setAdded(true)
+  }
 
   if (!product) {
     return (
@@ -40,7 +57,15 @@ export default function Product() {
         <PriceBox>
           {product.oldPrice && <OldPrice>{formatPrice(product.oldPrice)}</OldPrice>}
           <Price>{formatPrice(product.price)}</Price>
-          <AddButton type="button">Adicionar no carrinho</AddButton>
+          <AddButton type="button" onClick={handleAdd} $added={added}>
+            {added ? (
+              <>
+                <FiCheck /> Adicionado
+              </>
+            ) : (
+              'Adicionar no carrinho'
+            )}
+          </AddButton>
         </PriceBox>
       </Info>
     </Container>
