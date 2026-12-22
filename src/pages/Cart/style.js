@@ -38,6 +38,7 @@ export const List = styled.ul`
 export const Total = styled.div`
   display: flex;
   justify-content: space-between;
+  margin-bottom: 16px;
   padding: 0 10px;
   font-size: 22px;
 `
@@ -57,3 +58,23 @@ export const Button = styled.button`
 `
 
 export const BackLink = styled(Button).attrs({ as: Link })``
+
+export const Confirmation = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: ${({ theme }) => theme.fonts.text};
+  font-size: 18px;
+  text-align: center;
+
+  svg {
+    color: #3a9d4f;
+    font-size: 64px;
+  }
+
+  h1 {
+    font-family: ${({ theme }) => theme.fonts.title};
+  }
+`
