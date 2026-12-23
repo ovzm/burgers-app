@@ -2,6 +2,8 @@ import styled from 'styled-components'
 import { Link } from 'react-router-dom'
 
 export const Wrapper = styled.div`
+  position: relative;
+  z-index: 20;
   background-color: ${({ theme, $variant }) =>
     $variant === 'dark' ? theme.colors.black : theme.colors.white};
 `
@@ -16,10 +18,18 @@ export const Container = styled.header`
   padding: 24px 48px;
   color: ${({ theme, $variant }) =>
     $variant === 'dark' ? theme.colors.white : theme.colors.black};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    padding: 16px 24px;
+  }
 `
 
 export const Logo = styled.img`
   width: 90px;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    width: 64px;
+  }
 `
 
 export const Menu = styled.ul`
@@ -47,6 +57,31 @@ export const Menu = styled.ul`
       width: 100%;
     }
   }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    background-color: ${({ theme, $variant }) =>
+      $variant === 'dark' ? theme.colors.black : theme.colors.white};
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    font-size: 20px;
+    display: ${({ $open }) => ($open ? 'flex' : 'none')};
+
+    a {
+      display: block;
+      padding: 16px 24px;
+    }
+  }
+`
+
+export const Actions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 24px;
 `
 
 export const CartButton = styled(Link)`
@@ -57,6 +92,20 @@ export const CartButton = styled(Link)`
 
   &:hover {
     color: ${({ theme }) => theme.colors.primary};
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    font-size: 32px;
+  }
+`
+
+export const MenuButton = styled.button`
+  display: none;
+  color: inherit;
+  font-size: 32px;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    display: flex;
   }
 `
 
