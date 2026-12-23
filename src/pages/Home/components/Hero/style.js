@@ -8,6 +8,11 @@ export const Container = styled.section`
   background-color: ${({ theme }) => theme.colors.black};
   color: ${({ theme }) => theme.colors.white};
   overflow: hidden;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    min-height: auto;
+    padding: 24px 24px 72px;
+  }
 `
 
 export const Slide = styled.div`
@@ -22,6 +27,12 @@ export const Slide = styled.div`
   opacity: ${({ $active }) => ($active ? 1 : 0)};
   visibility: ${({ $active }) => ($active ? 'visible' : 'hidden')};
   transition: opacity 0.8s ease, visibility 0.8s;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+  }
 `
 
 export const Content = styled.div`
@@ -30,12 +41,25 @@ export const Content = styled.div`
   align-items: flex-start;
   gap: 48px;
   max-width: 600px;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    align-items: center;
+    gap: 32px;
+  }
 `
 
 export const Text = styled.h1`
   font-size: 36px;
   font-weight: 400;
   line-height: 1.25;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    font-size: 28px;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    font-size: 22px;
+  }
 `
 
 export const OrderButton = styled.a`
@@ -49,6 +73,10 @@ export const OrderButton = styled.a`
     filter: brightness(1.1);
     transform: translateY(-2px);
   }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    font-size: 24px;
+  }
 `
 
 export const Image = styled.img`
@@ -56,6 +84,11 @@ export const Image = styled.img`
   max-width: 50%;
   mask-image: ${({ $wide }) =>
     $wide ? 'none' : 'radial-gradient(closest-side, #000 80%, transparent)'};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    width: ${({ $wide }) => ($wide ? '560px' : '360px')};
+    max-width: 100%;
+  }
 `
 
 export const Dots = styled.div`

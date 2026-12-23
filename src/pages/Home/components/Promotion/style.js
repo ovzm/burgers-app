@@ -8,11 +8,22 @@ export const Container = styled.section`
   max-width: 1200px;
   margin: 0 auto;
   padding: 80px 48px;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    flex-direction: column;
+    gap: 48px;
+    padding: 64px 24px;
+  }
 `
 
 export const Banner = styled.img`
   width: 460px;
   box-shadow: -10px 10px 20px rgba(0, 0, 0, 0.6);
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    width: 100%;
+    max-width: 460px;
+  }
 `
 
 export const Info = styled.div`
@@ -25,17 +36,29 @@ export const Info = styled.div`
 export const Title = styled.h2`
   font-size: 36px;
   font-weight: 400;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    font-size: 28px;
+  }
 `
 
 export const Subtitle = styled.h3`
   font-size: 24px;
   font-weight: 400;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    font-size: 20px;
+  }
 `
 
 export const Description = styled.p`
   color: ${({ theme }) => theme.colors.gray};
   font-size: 20px;
   line-height: 1.4;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    font-size: 18px;
+  }
 `
 
 export const Features = styled.ul`
