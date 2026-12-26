@@ -38,6 +38,11 @@ export const Options = styled.ul`
   border-radius: 10px;
   background-color: ${({ theme }) => theme.colors.white};
   box-shadow: ${({ theme }) => theme.shadows.card};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    left: 0;
+    right: auto;
+  }
 `
 
 export const Option = styled.li`

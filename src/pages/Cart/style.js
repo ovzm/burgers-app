@@ -9,6 +9,10 @@ export const Container = styled.section`
   max-width: 1048px;
   margin: 0 auto;
   padding: 96px 24px 120px;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    padding: 48px 16px 80px;
+  }
 `
 
 export const Box = styled.div`
@@ -17,6 +21,10 @@ export const Box = styled.div`
   padding: 26px 20px;
   border-radius: 15px;
   box-shadow: ${({ theme }) => theme.shadows.box};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    padding: 20px 12px;
+  }
 `
 
 export const Title = styled.h1`

@@ -4,6 +4,10 @@ export const List = styled.ul`
   display: flex;
   flex-wrap: wrap;
   gap: 24px 48px;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    gap: 16px 24px;
+  }
 `
 
 export const Option = styled.label`
@@ -22,6 +26,10 @@ export const Option = styled.label`
   input:focus-visible + span {
     outline: 2px solid ${({ theme }) => theme.colors.primary};
     outline-offset: 2px;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    font-size: 18px;
   }
 `
 
