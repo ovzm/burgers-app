@@ -14,6 +14,13 @@ export const Content = styled.div`
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 24px 32px;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+  }
 `
 
 export const Column = styled.div`
@@ -21,11 +28,19 @@ export const Column = styled.div`
   flex-direction: column;
   gap: 15px;
   font-size: 15px;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    align-items: center;
+  }
 `
 
 export const Title = styled.h3`
   font-size: 24px;
   font-weight: 400;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    font-size: 20px;
+  }
 `
 
 export const Socials = styled.ul`
