@@ -1,4 +1,4 @@
-import promotion from '../../../../assets/images/promotion.png'
+import promotion from '../../../../assets/images/promotion.webp'
 import medal from '../../../../assets/images/icons/medal.png'
 import delivery from '../../../../assets/images/icons/delivery.png'
 import { Container, Banner, Info, Title, Subtitle, Description, Features, Feature, IconBox } from './style'

@@ -1,6 +1,6 @@
-import person1 from '../../../../assets/images/reviews/person-1.png'
-import person2 from '../../../../assets/images/reviews/person-2.png'
-import person3 from '../../../../assets/images/reviews/person-3.png'
+import person1 from '../../../../assets/images/reviews/person-1.webp'
+import person2 from '../../../../assets/images/reviews/person-2.webp'
+import person3 from '../../../../assets/images/reviews/person-3.webp'
 import { Container, Title, List, Card, Photo, Name, Text } from './style'
 
 const reviews = [
