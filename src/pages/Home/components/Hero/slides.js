@@ -1,6 +1,6 @@
-import slide1 from '../../../../assets/images/hero/slide-1.png'
-import slide2 from '../../../../assets/images/hero/slide-2.jpeg'
-import slide3 from '../../../../assets/images/hero/slide-3.jpeg'
+import slide1 from '../../../../assets/images/hero/slide-1.webp'
+import slide2 from '../../../../assets/images/hero/slide-2.webp'
+import slide3 from '../../../../assets/images/hero/slide-3.webp'
 
 export const slides = [
   {
