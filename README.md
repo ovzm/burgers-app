@@ -1,16 +1,92 @@
-# React + Vite
+# 🍔 Burgers
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Cardápio digital de uma hamburgueria fictícia de Porto Alegre. O cliente navega pelos produtos, filtra por categoria, ordena por preço ou promoção, vê os detalhes de cada item e monta o pedido no carrinho.
 
-Currently, two official plugins are available:
+O layout foi criado por mim no Figma e depois implementado em React.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Home](docs/screenshots/home.png)
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Carrossel na home com troca automática de slides
+- Atalhos para as categorias e grade com os hambúrgueres em destaque
+- Página de cardápio com filtro por categoria e ordenação (mais procurados, promoções e preço)
+- Filtros e ordenação salvos na URL, então dá para compartilhar o link já filtrado
+- Página de detalhes do produto
+- Carrinho com controle de quantidade, remoção de itens e total do pedido
+- Carrinho salvo no `localStorage`, ele continua lá ao recarregar a página
+- Contador de itens no ícone do carrinho
+- Layout responsivo com menu mobile
 
-## Expanding the Oxlint configuration
+## Telas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Cardápio | Produto |
+| --- | --- |
+| ![Cardápio](docs/screenshots/cardapio.png) | ![Produto](docs/screenshots/produto.png) |
+
+| Categorias | Carrinho |
+| --- | --- |
+| ![Categorias](docs/screenshots/menu.png) | ![Carrinho](docs/screenshots/carrinho.png) |
+
+<p align="center">
+  <img src="docs/screenshots/mobile.png" alt="Versão mobile" width="260" />
+</p>
+
+### Figma
+
+[Ver o protótipo no Figma](https://www.figma.com/design/157KUGN80DQ6lOaVbFLXzS/Hamburgueria?node-id=0-1)
+
+## Tecnologias
+
+- React 19 + Vite
+- React Router
+- styled-components
+- Context API + `useReducer` para o carrinho
+- Vitest para os testes
+- Oxlint
+- GitHub Actions (lint, testes e build a cada push)
+
+## Como rodar
+
+Precisa do Node.js 20 ou superior.
+
+```bash
+git clone https://github.com/ovzm/burgers-app.git
+cd burgers-app
+npm install
+npm run dev
+```
+
+A aplicação abre em `http://localhost:5173`.
+
+### Outros comandos
+
+```bash
+npm test         # roda os testes
+npm run lint     # verifica o código
+npm run build    # gera a versão de produção em dist/
+```
+
+## Estrutura
+
+```
+src/
+├── assets/        imagens, ícones e logo
+├── components/    componentes usados em mais de uma página (Navbar, Footer, ProductCard...)
+├── context/       provider e reducer do carrinho
+├── data/          produtos e categorias do cardápio
+├── hooks/         useCart
+├── pages/         Home, Menu, Product, Cart e NotFound
+├── styles/        tema e estilos globais
+└── utils/         formatação de preço e ordenação
+```
+
+## Próximos passos
+
+- [ ] API para produtos e pedidos
+- [ ] Login de clientes
+- [ ] Deploy
+
+---
+
+Feito por [Victor Zawacki Monteiro](https://www.linkedin.com/in/victor-zawacki-monteiro-69aa19262/)
