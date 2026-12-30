@@ -104,17 +104,3 @@ export const AddButton = styled.button`
     width: 100%;
   }
 `
-
-export const NotFound = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  padding: 160px 24px;
-  text-align: center;
-
-  a {
-    color: ${({ theme }) => theme.colors.primary};
-    font-size: 20px;
-  }
-`
