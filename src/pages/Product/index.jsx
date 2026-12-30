@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { FiCheck } from 'react-icons/fi'
+import NotFound from '../NotFound'
 import { getProductById } from '../../data/products'
 import { useCart } from '../../hooks/useCart'
 import { formatPrice } from '../../utils/formatPrice'
@@ -14,7 +15,6 @@ import {
   OldPrice,
   Price,
   AddButton,
-  NotFound,
 } from './style'
 
 export default function Product() {
@@ -36,12 +36,7 @@ export default function Product() {
   }
 
   if (!product) {
-    return (
-      <NotFound>
-        <h1>Produto não encontrado</h1>
-        <Link to="/cardapio">Voltar para o cardápio</Link>
-      </NotFound>
-    )
+    return <NotFound />
   }
 
   return (
